@@ -7,23 +7,28 @@ export default function BannerVideo({ src = LOCAL_VIDEO_SRC }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    // Test if local video exists, fall back immediately if not
+    fetch(src, { method: 'HEAD' })
+      .then((res) => {
+        if (!res.ok) throw new Error('not found');
+      })
+      .catch(() => {
+        video.src = FALLBACK_VIDEO_SRC;
+        video.load();
+      });
+
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const syncMotionPreference = () => {
-      const video = videoRef.current;
-      if (!video) return;
-
-      if (mediaQuery.matches) {
-        video.pause();
-      } else {
-        video.play().catch(() => {});
-      }
+    const syncMotion = () => {
+      if (mediaQuery.matches) video.pause();
+      else video.play().catch(() => {});
     };
-
-    syncMotionPreference();
-    mediaQuery.addEventListener('change', syncMotionPreference);
-    return () => mediaQuery.removeEventListener('change', syncMotionPreference);
-  }, []);
+    syncMotion();
+    mediaQuery.addEventListener('change', syncMotion);
+    return () => mediaQuery.removeEventListener('change', syncMotion);
+  }, [src]);
 
   const handleError = (event) => {
     const video = event.currentTarget;

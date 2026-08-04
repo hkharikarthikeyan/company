@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageBanner from '../components/PageBanner';
+import AnimatedSection, { AnimatedGrid } from '../components/AnimatedSection';
 
 const ALL_PROJECTS = [
   {
@@ -139,6 +140,7 @@ export default function WorkPage() {
 
           <div className="work-grid">
             {filtered.map((project, idx) => (
+              <AnimatedSection key={idx} animation="fade-up" style={{ transitionDelay: `${idx * 0.1}s` }}>
               <div key={idx} className="glass-card work-card">
                 <div className="work-card-top">
                   <span className="work-category-badge">{project.categoryLabel}</span>
@@ -152,6 +154,7 @@ export default function WorkPage() {
                   ))}
                 </div>
               </div>
+              </AnimatedSection>
             ))}
           </div>
         </div>

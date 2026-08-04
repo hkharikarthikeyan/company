@@ -7,6 +7,7 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageBanner from '../components/PageBanner';
+import AnimatedSection, { AnimatedGrid } from '../components/AnimatedSection';
 
 const SERVICES = [
   {
@@ -134,15 +135,16 @@ export default function ServicesPage() {
       {SERVICES.map((service) => (
         <section key={service.id} id={service.id} className="service-detail-section section-tight">
           <div className="container">
-            <div className="service-detail-header">
+            <AnimatedSection animation="fade-left" className="service-detail-header">
               <div className="service-detail-icon">{service.icon}</div>
               <div>
                 <h2 className="service-detail-section-title">{service.title}</h2>
                 <p className="service-detail-subtitle">{service.subtitle}</p>
               </div>
-            </div>
+            </AnimatedSection>
 
             {service.categories.map((cat, idx) => (
+              <AnimatedSection key={idx} animation="fade-up" style={{ transitionDelay: `${idx * 0.12}s` }}>
               <div key={idx} className="glass-card service-subcategory-card">
                 <h3 className="service-subcategory-title">{cat.name}</h3>
                 <div className="service-items-grid">
@@ -154,6 +156,7 @@ export default function ServicesPage() {
                   ))}
                 </div>
               </div>
+              </AnimatedSection>
             ))}
           </div>
         </section>
