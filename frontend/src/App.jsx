@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import BannerVideo from './components/BannerVideo';
 
 const SERVICES_PREVIEW = [
   {
@@ -37,7 +38,7 @@ const SERVICES_PREVIEW = [
 
 const TESTIMONIALS = [
   {
-    quote: 'Congro transformed our outdated inventory management into a sleek web platform. Our efficiency spiked by 40% in just two months.',
+    quote: 'ARZIN AI transformed our outdated inventory management into a sleek web platform. Our efficiency spiked by 40% in just two months.',
     author: 'Elena Rostov',
     role: 'COO, Zenith Distribution',
   },
@@ -55,7 +56,7 @@ const TESTIMONIALS = [
 
 const FAQS = [
   {
-    question: "What is Congro's development methodology?",
+    question: "What is ARZIN AI's development methodology?",
     answer: 'We employ an agile, collaborative framework — starting with discovery, followed by rapid iterative builds with weekly updates. You are always in the loop.',
   },
   {
@@ -87,6 +88,7 @@ export default function HomePage() {
 
       {/* ——— Hero ——— */}
       <section id="home" className="hero">
+        <BannerVideo />
         <div className="container hero-grid">
           <div>
             <div className="hero-tag">
@@ -97,7 +99,7 @@ export default function HomePage() {
               We build <span className="text-gradient">intelligent systems</span> for the digital age.
             </h1>
             <p className="hero-description">
-              Congro delivers premium web engineering, bespoke software, AI automation workflows, and research architectures — designed to scale from day one.
+              ARZIN AI delivers premium web engineering, bespoke software, AI automation workflows, and research architectures — designed to scale from day one.
             </p>
             <div className="hero-actions">
               <Link to="/contact" className="cta-button">Start a Project <ArrowRight size={18} /></Link>
@@ -116,7 +118,7 @@ export default function HomePage() {
               <div className="mockup-body">
                 <div className="mockup-line short"></div>
                 <div className="mockup-code-block">
-                  <span className="mockup-code-highlight">const</span> company = <span className="mockup-code-highlight">"Congro"</span>;<br />
+                  <span className="mockup-code-highlight">const</span> company = <span className="mockup-code-highlight">"ARZIN AI"</span>;<br />
                   <span className="mockup-code-highlight">const</span> mission = <span className="mockup-code-highlight">"Deploying Excellence"</span>;<br />
                   console.log(mission);
                 </div>
@@ -133,20 +135,20 @@ export default function HomePage() {
       </section>
 
       {/* ——— About & Stats ——— */}
-      <section id="about">
+      <section id="about" className="section-tight">
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">About Congro</span>
+            <span className="section-tag">About ARZIN AI</span>
             <h2 className="section-title">Designed for Performance & Scale</h2>
             <p className="section-subtitle">We bridge creative design with robust engineering, delivering premium systems built for the modern web.</p>
           </div>
 
           <div className="stats-grid">
             {[
-              { n: '50+', l: 'Projects Completed' },
-              { n: '99.9%', l: 'System Uptime' },
+              { n: '10+', l: 'Projects Completed' },
+              { n: '97.9%', l: 'System Uptime' },
               { n: '24/7', l: 'System Support' },
-              { n: '15+', l: 'AI Automation Flows' },
+              { n: '5+', l: 'AI Automation Flows' },
             ].map((s, i) => (
               <div key={i} className="glass-card stat-card">
                 <div className="stat-number text-gradient">{s.n}</div>
@@ -158,7 +160,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— Services Preview ——— */}
-      <section id="services">
+      <section id="services" className="section-tight">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Core Services</span>
@@ -193,10 +195,10 @@ export default function HomePage() {
       </section>
 
       {/* ——— Why Us ——— */}
-      <section>
+      <section className="section-tight">
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">Why Congro</span>
+            <span className="section-tag">Why ARZIN AI</span>
             <h2 className="section-title">A Higher Standard of Development</h2>
             <p className="section-subtitle">We don't settle for templates. Every system is custom-engineered for maximum performance and conversion.</p>
           </div>
@@ -218,7 +220,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— Work Process ——— */}
-      <section>
+      <section className="section-tight">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Our Process</span>
@@ -247,7 +249,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— Tech Stack ——— */}
-      <section>
+      <section className="section-tight">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Tech Stack</span>
@@ -273,7 +275,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— Recent Work Preview ——— */}
-      <section id="work">
+      <section id="work" className="section-tight">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Featured Work</span>
@@ -303,7 +305,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— Testimonials ——— */}
-      <section>
+      <section className="section-tight">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Client Feedback</span>
@@ -332,7 +334,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— FAQ ——— */}
-      <section id="faq">
+      <section id="faq" className="section-tight">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Common Inquiries</span>
@@ -354,7 +356,7 @@ export default function HomePage() {
       </section>
 
       {/* ——— Contact CTA ——— */}
-      <section id="contact" style={{ paddingBottom: '6rem' }}>
+      <section id="contact" className="section-tight">
         <div className="container">
           <div className="service-cta-banner">
             <h2 className="service-cta-title">Ready to Start Your Project?</h2>
