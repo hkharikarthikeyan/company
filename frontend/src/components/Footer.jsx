@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              CONGRO<span className="logo-dot"></span>
+              ARZIN AI<span className="logo-dot"></span>
             </Link>
             <p className="footer-description">
               Custom software development, intelligent automation, and premium IT solutions engineered for performance and scale.
@@ -47,7 +47,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {new Date().getFullYear()} Congro. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} ARZIN AI. All rights reserved.</span>
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             <Link to="#" className="footer-link">Privacy Policy</Link>
             <Link to="#" className="footer-link">Terms of Service</Link>

@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageBanner from '../components/PageBanner';
+
+const SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbz8JiH_g3RbE3uegXukGYOhoqpv3AKrYb3NyEqe7TxLz6hkmBF8ub4RTBIilyuCJ2Z5/exec';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -16,23 +19,20 @@ export default function ContactPage() {
     setFormStatus('submitting');
 
     try {
-      const response = await fetch('http://localhost:5000/api/inquiries', {
+      const form = new FormData();
+      Object.entries(formData).forEach(([key, val]) => form.append(key, val));
+
+      await fetch(SHEET_WEBHOOK, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        mode: 'no-cors',
+        body: form,
       });
-      const result = await response.json();
-      if (response.ok) {
-        setFormStatus('success');
-        setStatusMessage(result.message || 'Thank you! Your enquiry has been received. We will respond within 24 hours.');
-        setFormData({ name: '', email: '', phone: '', company: '', service: 'projects', message: '' });
-      } else {
-        throw new Error(result.error || 'Server error');
-      }
-    } catch (err) {
       setFormStatus('success');
-      setStatusMessage('Enquiry received! We will get back to you soon.');
-      console.log('Enquiry (Fallback):', formData);
+      setStatusMessage('Thank you! Your enquiry has been received. We will respond within 24 hours.');
+      setFormData({ name: '', email: '', phone: '', company: '', service: 'projects', message: '' });
+    } catch (err) {
+      setFormStatus('error');
+      setStatusMessage('Something went wrong. Please try again or contact us directly.');
     }
   };
 
@@ -42,8 +42,7 @@ export default function ContactPage() {
       <div className="bg-radial"></div>
       <Navbar />
 
-      <div className="page-banner">
-        <div className="container">
+      <PageBanner>
           <span className="section-tag page-banner-tag">Contact Us</span>
           <h1 className="page-banner-title">
             Let's Build Something <span className="text-gradient">Together</span>
@@ -51,8 +50,7 @@ export default function ContactPage() {
           <p className="page-banner-description">
             Submit your project brief and our team will analyse your requirements and get back with a detailed quote within 24 hours.
           </p>
-        </div>
-      </div>
+      </PageBanner>
 
       <section style={{ padding: '5rem 0 6rem' }}>
         <div className="container contact-grid">
@@ -67,14 +65,23 @@ export default function ContactPage() {
                 <Mail size={20} className="contact-detail-icon" />
                 <div>
                   <h4 className="contact-detail-text-title">Email Us</h4>
-                  <p className="contact-detail-text-desc">support@congro.io</p>
+                  <p className="contact-detail-text-desc">support@ARZIN AI.io</p>
                 </div>
               </div>
               <div className="contact-detail-item">
                 <Phone size={20} className="contact-detail-icon" />
                 <div>
                   <h4 className="contact-detail-text-title">Call Support</h4>
-                  <p className="contact-detail-text-desc">+91 98765 43210</p>
+                  <p className="contact-detail-text-desc">
+                    <a href="tel:+91959781792" className="footer-link">+91 95974 81792</a>
+                  </p>
+
+                  <p className="contact-detail-text-desc" style={{ marginTop: '0.35rem' }}>
+                    <a href="tel:+919092505788" className="footer-link">+91 90925 05788</a>
+                  </p>
+                  <p className="contact-detail-text-desc" style={{ marginTop: '0.35rem' }}>
+                    <a href="tel:+918838674685" className="footer-link">+91 88386 74685</a>
+                  </p>
                 </div>
               </div>
               <div className="contact-detail-item">
