@@ -4,43 +4,16 @@ import { ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageBanner from '../components/PageBanner';
+import AnimatedSection, { AnimatedGrid } from '../components/AnimatedSection';
 
 const CORE_VALUES = [
-  {
-    emoji: '🤝',
-    title: 'Trust',
-    desc: 'We build lasting relationships through honesty, accountability, and consistent delivery.',
-  },
-  {
-    emoji: '🔍',
-    title: 'Transparency',
-    desc: 'We communicate openly, provide clear timelines, and ensure our clients always know the status of their projects.',
-  },
-  {
-    emoji: '🤝',
-    title: 'Collaboration',
-    desc: "We work as an extension of our clients' teams, valuing ideas, feedback, and shared success.",
-  },
-  {
-    emoji: '⏱',
-    title: 'Time Commitment',
-    desc: 'We respect deadlines, manage projects efficiently, and deliver quality solutions on time.',
-  },
-  {
-    emoji: '🚀',
-    title: 'Innovation',
-    desc: 'We embrace modern technologies, AI, and automation to create future-ready business solutions.',
-  },
-  {
-    emoji: '💡',
-    title: 'Customer Success',
-    desc: 'Our success is measured by the growth and achievements of our clients.',
-  },
-  {
-    emoji: '📈',
-    title: 'Continuous Improvement',
-    desc: 'We continuously learn, improve, and optimize our solutions to help businesses stay ahead.',
-  },
+  { emoji: '🤝', title: 'Trust', desc: 'We build lasting relationships through honesty, accountability, and consistent delivery.' },
+  { emoji: '🔍', title: 'Transparency', desc: 'We communicate openly, provide clear timelines, and ensure our clients always know the status of their projects.' },
+  { emoji: '🤝', title: 'Collaboration', desc: "We work as an extension of our clients' teams, valuing ideas, feedback, and shared success." },
+  { emoji: '⏱', title: 'Time Commitment', desc: 'We respect deadlines, manage projects efficiently, and deliver quality solutions on time.' },
+  { emoji: '🚀', title: 'Innovation', desc: 'We embrace modern technologies, AI, and automation to create future-ready business solutions.' },
+  { emoji: '💡', title: 'Customer Success', desc: 'Our success is measured by the growth and achievements of our clients.' },
+  { emoji: '📈', title: 'Continuous Improvement', desc: 'We continuously learn, improve, and optimize our solutions to help businesses stay ahead.' },
 ];
 
 export default function AboutPage() {
@@ -63,8 +36,7 @@ export default function AboutPage() {
       {/* ——— Vision & Mission ——— */}
       <section className="section-tight" style={{ paddingTop: '5rem' }}>
         <div className="container">
-          <div className="about-vm-grid">
-
+          <AnimatedGrid className="about-vm-grid">
             <div className="glass-card about-vm-card">
               <div className="about-vm-icon">🎯</div>
               <span className="section-tag" style={{ marginBottom: '1rem' }}>Our Vision</span>
@@ -88,23 +60,22 @@ export default function AboutPage() {
                 Our mission is to guide, build, and support businesses at every stage of their journey by delivering reliable technology solutions with trust, transparency, and long-term commitment. We take ownership of our clients' success as if it were our own.
               </p>
             </div>
-
-          </div>
+          </AnimatedGrid>
         </div>
       </section>
 
       {/* ——— Core Values ——— */}
       <section className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">What We Stand For</span>
             <h2 className="section-title">Our Core Values</h2>
             <p className="section-subtitle">
               Every decision we make, every line of code we write, and every client relationship we build is guided by these principles.
             </p>
-          </div>
+          </AnimatedSection>
 
-          <div className="about-values-grid">
+          <AnimatedGrid className="about-values-grid">
             {CORE_VALUES.map((v, i) => (
               <div key={i} className="glass-card about-value-card">
                 <span className="about-value-emoji">{v.emoji}</span>
@@ -112,26 +83,28 @@ export default function AboutPage() {
                 <p className="about-value-desc">{v.desc}</p>
               </div>
             ))}
-          </div>
+          </AnimatedGrid>
         </div>
       </section>
 
       {/* ——— Brand Promise ——— */}
       <section className="section-tight" style={{ paddingBottom: '5rem' }}>
         <div className="container">
-          <div className="about-promise-banner">
-            <span className="about-promise-label">Our Brand Promise</span>
-            <h2 className="about-promise-headline">
-              From Idea to Growth,<br />
-              <span className="text-gradient">We Stay With You.</span>
-            </h2>
-            <p className="about-promise-sub">
-              From the first conversation to long-term support — we're your committed technology partner at every milestone.
-            </p>
-            <Link to="/contact" className="cta-button-white">
-              Start Your Journey <ArrowRight size={18} />
-            </Link>
-          </div>
+          <AnimatedSection animation="scale-in">
+            <div className="about-promise-banner">
+              <span className="about-promise-label">Our Brand Promise</span>
+              <h2 className="about-promise-headline">
+                From Idea to Growth,<br />
+                <span className="text-gradient">We Stay With You.</span>
+              </h2>
+              <p className="about-promise-sub">
+                From the first conversation to long-term support — we're your committed technology partner at every milestone.
+              </p>
+              <Link to="/contact" className="cta-button-white">
+                Start Your Journey <ArrowRight size={18} />
+              </Link>
+            </div>
+          </AnimatedSection>
         </div>
       </section>
 
