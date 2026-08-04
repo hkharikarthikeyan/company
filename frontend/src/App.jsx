@@ -8,6 +8,7 @@ import {
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import BannerVideo from './components/BannerVideo';
+import AnimatedSection, { AnimatedGrid } from './components/AnimatedSection';
 
 const SERVICES_PREVIEW = [
   {
@@ -137,13 +138,13 @@ export default function HomePage() {
       {/* ——— About & Stats ——— */}
       <section id="about" className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">About ARZIN AI</span>
             <h2 className="section-title">Designed for Performance & Scale</h2>
             <p className="section-subtitle">We bridge creative design with robust engineering, delivering premium systems built for the modern web.</p>
-          </div>
+          </AnimatedSection>
 
-          <div className="stats-grid">
+          <AnimatedGrid className="stats-grid">
             {[
               { n: '10+', l: 'Projects Completed' },
               { n: '97.9%', l: 'System Uptime' },
@@ -155,20 +156,20 @@ export default function HomePage() {
                 <div className="stat-label">{s.l}</div>
               </div>
             ))}
-          </div>
+          </AnimatedGrid>
         </div>
       </section>
 
       {/* ——— Services Preview ——— */}
       <section id="services" className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">Core Services</span>
             <h2 className="section-title">Expertise You Can Depend On</h2>
             <p className="section-subtitle">From college templates to enterprise AI automation — explore our specialized service pipelines.</p>
-          </div>
+          </AnimatedSection>
 
-          <div className="services-grid">
+          <AnimatedGrid className="services-grid">
             {SERVICES_PREVIEW.map((service) => (
               <Link
                 key={service.id}
@@ -184,26 +185,26 @@ export default function HomePage() {
                 </span>
               </Link>
             ))}
-          </div>
+          </AnimatedGrid>
 
-          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
+          <AnimatedSection style={{ textAlign: 'center', marginTop: '3rem' }}>
             <Link to="/services" className="cta-button">
               View All Services <ArrowRight size={18} />
             </Link>
-          </div>
+          </AnimatedSection>
         </div>
       </section>
 
       {/* ——— Why Us ——— */}
       <section className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">Why ARZIN AI</span>
             <h2 className="section-title">A Higher Standard of Development</h2>
             <p className="section-subtitle">We don't settle for templates. Every system is custom-engineered for maximum performance and conversion.</p>
-          </div>
+          </AnimatedSection>
 
-          <div className="why-us-grid">
+          <AnimatedGrid className="why-us-grid">
             {[
               { icon: <Zap size={22} />, title: 'Obsessive Quality', desc: 'We write clean, semantic code optimized for sub-second load times and high visual fidelity.' },
               { icon: <Award size={22} />, title: 'Tailored Strategy', desc: 'We architect systems that fit your workflow, integrating directly with your database and API models.' },
@@ -215,18 +216,18 @@ export default function HomePage() {
                 <p className="why-description">{w.desc}</p>
               </div>
             ))}
-          </div>
+          </AnimatedGrid>
         </div>
       </section>
 
       {/* ——— Work Process ——— */}
       <section className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">Our Process</span>
             <h2 className="section-title">From Concept to Reality</h2>
             <p className="section-subtitle">How we convert your raw ideas into high-performing, interactive software systems.</p>
-          </div>
+          </AnimatedSection>
 
           <div className="process-timeline">
             {[
@@ -251,11 +252,11 @@ export default function HomePage() {
       {/* ——— Tech Stack ——— */}
       <section className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">Tech Stack</span>
             <h2 className="section-title">Our Technical Ecosystem</h2>
             <p className="section-subtitle">We leverage modern, battle-tested tools to build robust and scalable applications.</p>
-          </div>
+          </AnimatedSection>
 
           <div className="tech-container">
             {[
@@ -277,13 +278,13 @@ export default function HomePage() {
       {/* ——— Recent Work Preview ——— */}
       <section id="work" className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">Featured Work</span>
             <h2 className="section-title">Recent Engagements</h2>
             <p className="section-subtitle">A snapshot of projects we've delivered across AI, Web, and Industry domains.</p>
-          </div>
+          </AnimatedSection>
 
-          <div className="projects-grid">
+          <AnimatedGrid className="projects-grid">
             {[
               { title: 'SaaS CRM Platform', tags: ['React', 'Flask', 'Supabase'], desc: 'Custom CRM with pipelines, automated email alerts, and lead tracking.' },
               { title: 'Real-time AI Chatbot', tags: ['LLM', 'Python', 'Vector DB'], desc: 'Support chatbot trained on internal docs to answer queries instantly.' },
@@ -296,21 +297,21 @@ export default function HomePage() {
                 <Link to="/contact" className="project-link">Inquire About This <ArrowRight size={15} /></Link>
               </div>
             ))}
-          </div>
+          </AnimatedGrid>
 
-          <div style={{ textAlign: 'center', marginTop: '3rem' }}>
+          <AnimatedSection style={{ textAlign: 'center', marginTop: '3rem' }}>
             <Link to="/work" className="secondary-button">View All Work <ArrowRight size={18} /></Link>
-          </div>
+          </AnimatedSection>
         </div>
       </section>
 
       {/* ——— Testimonials ——— */}
       <section className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">Client Feedback</span>
             <h2 className="section-title">Trusted By Developers & Business Owners</h2>
-          </div>
+          </AnimatedSection>
 
           <div className="testimonials-wrapper">
             <div className="glass-card testimonial-slide">
@@ -336,10 +337,10 @@ export default function HomePage() {
       {/* ——— FAQ ——— */}
       <section id="faq" className="section-tight">
         <div className="container">
-          <div className="section-header">
+          <AnimatedSection className="section-header">
             <span className="section-tag">Common Inquiries</span>
             <h2 className="section-title">Frequently Asked Questions</h2>
-          </div>
+          </AnimatedSection>
 
           <div className="faq-list">
             {FAQS.map((faq, idx) => (
@@ -358,13 +359,15 @@ export default function HomePage() {
       {/* ——— Contact CTA ——— */}
       <section id="contact" className="section-tight">
         <div className="container">
-          <div className="service-cta-banner">
-            <h2 className="service-cta-title">Ready to Start Your Project?</h2>
-            <p className="service-cta-desc">Submit your brief and we'll get back with a detailed proposal within 24 hours.</p>
-            <Link to="/contact" className="cta-button-white">
-              Get in Touch <ArrowRight size={18} />
-            </Link>
-          </div>
+          <AnimatedSection animation="scale-in">
+            <div className="service-cta-banner">
+              <h2 className="service-cta-title">Ready to Start Your Project?</h2>
+              <p className="service-cta-desc">Submit your brief and we'll get back with a detailed proposal within 24 hours.</p>
+              <Link to="/contact" className="cta-button-white">
+                Get in Touch <ArrowRight size={18} />
+              </Link>
+            </div>
+          </AnimatedSection>
         </div>
       </section>
 
