@@ -24,12 +24,12 @@ export default function Navbar() {
     <header className={isScrolled ? 'scrolled' : ''}>
       <div className="container nav-container">
         <Link to="/" className="logo">
-          CONGRO<span className="logo-dot"></span>
+          ARZIN AI<span className="logo-dot"></span>
         </Link>
 
         <ul className={`nav-links ${isMobileMenuOpen ? 'open' : ''}`}>
           <li><Link to="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>Home</Link></li>
-          <li><Link to="/#about" className="nav-link">About</Link></li>
+          <li><Link to="/about" className={`nav-link ${isActive('/about') ? 'active' : ''}`}>About</Link></li>
           <li><Link to="/services" className={`nav-link ${isActive('/services') ? 'active' : ''}`}>Services</Link></li>
           <li><Link to="/work" className={`nav-link ${isActive('/work') ? 'active' : ''}`}>Work</Link></li>
           <li><Link to="/#faq" className="nav-link">FAQ</Link></li>
