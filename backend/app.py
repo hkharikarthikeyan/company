@@ -34,7 +34,7 @@ else:
 def status():
     return jsonify({
         "status": "online",
-        "message": "Congro Backend API is active",
+        "message": "ARZIN AI Backend API is active",
         "database_connected": supabase_client is not None
     }), 200
 

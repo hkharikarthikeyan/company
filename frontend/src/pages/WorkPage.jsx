@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageBanner from '../components/PageBanner';
 
 const ALL_PROJECTS = [
   {
@@ -92,8 +93,7 @@ export default function WorkPage() {
       <Navbar />
 
       {/* Banner */}
-      <div className="page-banner">
-        <div className="container">
+      <PageBanner>
           <span className="section-tag page-banner-tag">Our Portfolio</span>
           <h1 className="page-banner-title">
             Work That <span className="text-gradient">Speaks for Itself</span>
@@ -120,8 +120,7 @@ export default function WorkPage() {
               <div className="work-stat-label">AI Workflows Built</div>
             </div>
           </div>
-        </div>
-      </div>
+      </PageBanner>
 
       {/* Filter + Grid */}
       <section style={{ padding: '5rem 0 6rem' }}>

@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import PageBanner from '../components/PageBanner';
 
 const SERVICES = [
   {
@@ -119,8 +120,7 @@ export default function ServicesPage() {
       <Navbar />
 
       {/* Banner */}
-      <div className="page-banner">
-        <div className="container">
+      <PageBanner>
           <span className="section-tag page-banner-tag">What We Offer</span>
           <h1 className="page-banner-title">
             Services Built for <span className="text-gradient">Real Results</span>
@@ -128,12 +128,11 @@ export default function ServicesPage() {
           <p className="page-banner-description">
             From college-level projects to enterprise AI automation — we deliver custom, scalable, and high-quality solutions across every domain.
           </p>
-        </div>
-      </div>
+      </PageBanner>
 
       {/* Service Sections */}
       {SERVICES.map((service) => (
-        <section key={service.id} id={service.id} className="service-detail-section" style={{ padding: '5rem 0 2rem' }}>
+        <section key={service.id} id={service.id} className="service-detail-section section-tight">
           <div className="container">
             <div className="service-detail-header">
               <div className="service-detail-icon">{service.icon}</div>
@@ -161,7 +160,7 @@ export default function ServicesPage() {
       ))}
 
       {/* CTA Banner */}
-      <section style={{ padding: '3rem 0 6rem' }}>
+      <section className="section-tight" id="contact">
         <div className="container">
           <div className="service-cta-banner">
             <h2 className="service-cta-title">Ready to Start Your Project?</h2>
