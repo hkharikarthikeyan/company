@@ -1,14 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Terminal, Globe, BookOpen, ShieldCheck,
-  ArrowRight, ChevronRight, ChevronLeft,
-  Zap, Award, Layers, MessageSquare
+  ArrowRight, ChevronRight,
+  Zap, Award, Layers
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import BannerVideo from './components/BannerVideo';
+import HeroBg from './components/HeroBg';
 import AnimatedSection, { AnimatedGrid } from './components/AnimatedSection';
+import { supabase } from './lib/supabase';
 
 const SERVICES_PREVIEW = [
   {
@@ -39,19 +40,32 @@ const SERVICES_PREVIEW = [
 
 const TESTIMONIALS = [
   {
-    quote: 'ARZIN AI transformed our outdated inventory management into a sleek web platform. Our efficiency spiked by 40% in just two months.',
-    author: 'Elena Rostov',
-    role: 'COO, Zenith Distribution',
+    quote: 'We expected a 2-week timeline but ARZIN delivered in just 5 days. Completely satisfied with their work — quality, speed, and communication were all top-notch.',
+    author: 'Shazusoft Technologies',
+    role: 'Technology Company',
+    rating: 4,
+    badge: 'Business Client',
   },
   {
-    quote: 'The AI email automations they built saved our support staff over 20 hours a week. Exceptional quality and responsive support.',
-    author: 'Marcus Chen',
-    role: 'Founder, Streamline Logistics',
+    quote: 'Complete MVP product delivered with 24/7 support. They reached beyond what we expected. Very supporting and responsive team from ARZIN.',
+    author: 'Bluebale',
+    role: 'Product Startup',
+    rating: 5,
+    badge: 'Startup Client',
   },
   {
-    quote: 'Their team guided me through the entire IEEE paper research process and delivered robust Python code. Highly recommended.',
-    author: 'Dr. Sandeep Patel',
-    role: 'Research Head, Tech University',
+    quote: 'Based on my requirements they completed my final year project and even added unique ideas that increased the value of my project significantly.',
+    author: 'Cyber Security Student',
+    role: 'Final Year Project',
+    rating: 5,
+    badge: 'Academic Client',
+  },
+  {
+    quote: 'End-to-end project delivery with proper guidance and support throughout. They made the entire process smooth and stress-free.',
+    author: 'IT Student',
+    role: 'Academic Project',
+    rating: 5,
+    badge: 'Academic Client',
   },
 ];
 
@@ -74,14 +88,123 @@ const FAQS = [
   },
 ];
 
-export default function HomePage() {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [faqOpen, setFaqOpen] = useState(null);
 
-  const nextT = () => setCurrentTestimonial((p) => (p + 1) % TESTIMONIALS.length);
-  const prevT = () => setCurrentTestimonial((p) => (p - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+
+function StarPicker({ value, onChange }) {
+  const [hovered, setHovered] = useState(0);
+  return (
+    <div className="star-picker" role="group" aria-label="Rating">
+      {Array.from({ length: 5 }, (_, i) => (
+        <button
+          key={i} type="button"
+          className={`star-pick-btn ${i < (hovered || value) ? 'active' : ''}`}
+          onMouseEnter={() => setHovered(i + 1)}
+          onMouseLeave={() => setHovered(0)}
+          onClick={() => onChange(i + 1)}
+          aria-label={`${i + 1} star`}
+        >★</button>
+      ))}
+      <span className="star-pick-label">{value ? `${value} / 5` : 'Select rating'}</span>
+    </div>
+  );
+}
+
+function ReviewForm({ onReviewAdded }) {
+  const [data, setData] = useState({ name: '', role: '', review: '', rating: 0 });
+  const [status, setStatus] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!data.rating) return;
+    setStatus('submitting');
+    const newReview = {
+      author: data.name,
+      role:   data.role || 'Client',
+      quote:  data.review,
+      rating: data.rating,
+      badge:  'Verified Client',
+    };
+    const { error } = await supabase.from('reviews').insert([newReview]);
+    if (error) {
+      setStatus('error');
+      return;
+    }
+    onReviewAdded({ ...newReview, isNew: true });
+    setStatus('success');
+    setData({ name: '', role: '', review: '', rating: 0 });
+  };
 
   return (
+    <form className="review-form" onSubmit={handleSubmit}>
+      <div className="review-form-fields">
+        <div className="form-group">
+          <label className="form-label">Your Name *</label>
+          <input required className="form-input" placeholder="John Doe"
+            value={data.name} onChange={e => setData({ ...data, name: e.target.value })} />
+        </div>
+        <div className="form-group">
+          <label className="form-label">Company / Role</label>
+          <input className="form-input" placeholder="e.g. Startup Founder, IT Student"
+            value={data.role} onChange={e => setData({ ...data, role: e.target.value })} />
+        </div>
+        <div className="form-group full-width">
+          <label className="form-label">Your Review *</label>
+          <textarea required className="form-textarea" style={{ minHeight: '90px' }}
+            placeholder="Share your experience working with ARZIN AI..."
+            value={data.review} onChange={e => setData({ ...data, review: e.target.value })} />
+        </div>
+        <div className="form-group full-width">
+          <label className="form-label">Rating *</label>
+          <StarPicker value={data.rating} onChange={r => setData({ ...data, rating: r })} />
+        </div>
+      </div>
+      <button type="submit" className="cta-button" disabled={status === 'submitting' || !data.rating}
+        style={{ marginTop: '1.5rem' }}>
+        {status === 'submitting' ? 'Submitting...' : <>Submit Review <ArrowRight size={16} /></>}
+      </button>
+      {status === 'success' && <div className="form-status success" style={{ marginTop: '1rem' }}>Thank you! Your review is now live above. ✓</div>}
+      {status === 'error'   && <div className="form-status error"   style={{ marginTop: '1rem' }}>Something went wrong. Please try again.</div>}
+    </form>
+  );
+}
+
+export default function HomePage() {
+  const [faqOpen, setFaqOpen] = useState(null);
+  const [reviews, setReviews] = useState(TESTIMONIALS);
+  const timelineRef = useRef(null);
+
+  useEffect(() => {
+    supabase
+      .from('reviews')
+      .select('author, role, quote, rating, badge')
+      .order('created_at', { ascending: true })
+      .then(({ data }) => {
+        if (data && data.length > 0)
+          setReviews([...TESTIMONIALS, ...data]);
+      });
+  }, []);
+
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    const lineObs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { timeline.classList.add('line-visible'); lineObs.disconnect(); } },
+      { threshold: 0.1 }
+    );
+    lineObs.observe(timeline);
+
+    const steps = timeline.querySelectorAll('.process-step');
+    const stepObs = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('step-visible'); stepObs.unobserve(e.target); } }),
+      { threshold: 0.25 }
+    );
+    steps.forEach(s => stepObs.observe(s));
+
+    return () => { lineObs.disconnect(); stepObs.disconnect(); };
+  }, []);
+
+return (
     <>
       <div className="bg-grid"></div>
       <div className="bg-radial"></div>
@@ -89,7 +212,7 @@ export default function HomePage() {
 
       {/* ——— Hero ——— */}
       <section id="home" className="hero">
-        <BannerVideo />
+        <HeroBg />
         <div className="container hero-grid">
           <div>
             <div className="hero-tag">
@@ -229,12 +352,15 @@ export default function HomePage() {
             <p className="section-subtitle">How we convert your raw ideas into high-performing, interactive software systems.</p>
           </AnimatedSection>
 
-          <div className="process-timeline">
+          <div className="process-timeline" ref={timelineRef}>
             {[
-              { n: 1, title: 'Discovery & Strategy', desc: 'We analyze your specifications, sketch wireframes, and choose the ideal technology architecture for your project.' },
-              { n: 2, title: 'Custom Engineering', desc: 'Our pipeline begins — responsive interfaces, backend routes, database schemas, and API integrations built from scratch.' },
-              { n: 3, title: 'Quality Assurance', desc: 'Rigorous testing across viewports, inputs, performance metrics, and code quality standards.' },
-              { n: 4, title: 'Deployment & Handoff', desc: 'We configure SSL, set up hosting, and deliver the final codebase with comprehensive documentation.' },
+              { n: 1, title: 'Planning', desc: 'We define your goals, create a clear strategy, map possible outcomes, and align on scope before a single line of code is written.' },
+              { n: 2, title: 'Architecture', desc: 'System design, UI/UX wireframes, data models, and full workflow diagrams are finalized to blueprint the entire build.' },
+              { n: 3, title: 'Build', desc: 'We engineer your MVP and full product — frontend, backend, database, and integrations — built clean from scratch.' },
+              { n: 4, title: 'Testing', desc: 'Every feature is tested against your requirements — functionality, edge cases, performance, and cross-device compatibility.' },
+              { n: 5, title: 'Validation', desc: 'You review the product end-to-end. We incorporate your feedback and confirm all deliverables meet the agreed specifications.' },
+              { n: 6, title: 'Deployment', desc: 'Two rounds of pre-launch testing, then we push to production — CI/CD pipeline, environment configs, and final QA sign-off.' },
+              { n: 7, title: 'Product Goes Live', desc: 'SSL certificate, domain setup, hosting configuration, and map/API integrations activated. Your product is live and monitored.' },
             ].map((step, idx) => (
               <div key={idx} className="process-step">
                 <div className="process-node">{step.n}</div>
@@ -311,26 +437,42 @@ export default function HomePage() {
           <AnimatedSection className="section-header">
             <span className="section-tag">Client Feedback</span>
             <h2 className="section-title">Trusted By Developers & Business Owners</h2>
+            <p className="section-subtitle">Real results from real clients — businesses, startups, and students who trusted ARZIN AI.</p>
           </AnimatedSection>
 
-          <div className="testimonials-wrapper">
-            <div className="glass-card testimonial-slide">
-              <MessageSquare size={36} style={{ color: 'var(--secondary)', margin: '0 auto 1.5rem', display: 'block' }} />
-              <p className="testimonial-quote">"{TESTIMONIALS[currentTestimonial].quote}"</p>
-              <div className="testimonial-author-wrapper">
-                <span className="testimonial-author">{TESTIMONIALS[currentTestimonial].author}</span>
-                <span className="testimonial-role">{TESTIMONIALS[currentTestimonial].role}</span>
+          <div className="testimonials-grid">
+            {reviews.map((t, i) => (
+              <div key={i} className={`glass-card testimonial-card ${t.isNew ? 'testimonial-card--new' : ''}`}>
+                <div className="testimonial-card-top">
+                  <span className="testimonial-badge">{t.badge}</span>
+                  <div className="testimonial-stars">
+                    {Array.from({ length: 5 }, (_, s) => (
+                      <span key={s} className={`star ${s < t.rating ? 'filled' : ''}`}>★</span>
+                    ))}
+                  </div>
+                </div>
+                <p className="testimonial-card-quote">"{t.quote}"</p>
+                <div className="testimonial-card-author">
+                  <div className="testimonial-avatar">{t.author[0]}</div>
+                  <div>
+                    <div className="testimonial-author-name">{t.author}</div>
+                    <div className="testimonial-author-role">{t.role}</div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="carousel-nav">
-              <button className="carousel-btn" onClick={prevT} aria-label="Previous">
-                <ChevronLeft size={20} />
-              </button>
-              <button className="carousel-btn" onClick={nextT} aria-label="Next">
-                <ChevronRight size={20} />
-              </button>
-            </div>
+            ))}
           </div>
+
+          {/* Leave a Review */}
+          <AnimatedSection animation="fade-up" style={{ marginTop: '4rem' }}>
+            <div className="review-form-wrapper glass-card">
+              <div className="review-form-header">
+                <h3 className="review-form-title">Share Your Experience</h3>
+                <p className="review-form-sub">Worked with us? We'd love to hear your feedback.</p>
+              </div>
+              <ReviewForm onReviewAdded={r => setReviews(prev => [...prev, r])} />
+            </div>
+          </AnimatedSection>
         </div>
       </section>
 

@@ -713,25 +713,130 @@ header.scrolled {
 }
 .project-link:hover { color: var(--primary); gap: 0.65rem; }
 
-/* Testimonials */
-.testimonials-wrapper { max-width: 780px; margin: 0 auto; }
-.testimonial-slide { padding: 3rem; text-align: center; }
-.testimonial-quote {
-  font-family: var(--font-display); font-size: 1.4rem; font-weight: 500;
-  line-height: 1.55; color: var(--text-highlight); margin-bottom: 2rem;
+/* ——— Testimonials Grid ——— */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
 }
-.testimonial-author-wrapper { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
-.testimonial-author { font-weight: 700; color: var(--text-highlight); font-size: 1rem; }
-.testimonial-role { color: var(--text-muted); font-size: 0.85rem; }
 
-.carousel-nav { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
-.carousel-btn {
-  background: #fff; border: 1.5px solid var(--border);
-  color: var(--text-muted); width: 42px; height: 42px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: var(--transition);
+.testimonial-card {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
-.carousel-btn:hover { color: var(--text-highlight); border-color: var(--primary); box-shadow: var(--shadow-sm); }
+
+.testimonial-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.testimonial-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  background: rgba(8, 145, 178, 0.08);
+  border: 1px solid rgba(8, 145, 178, 0.18);
+  padding: 0.2rem 0.65rem;
+  border-radius: 100px;
+}
+
+.testimonial-stars { display: flex; gap: 2px; }
+
+.star { font-size: 1rem; color: #d1d5db; transition: color 0.2s ease; }
+.star.filled { color: #f59e0b; text-shadow: 0 0 6px rgba(245,158,11,0.4); }
+
+.testimonial-card-quote {
+  font-size: 0.97rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  flex-grow: 1;
+  font-style: italic;
+}
+
+.testimonial-card-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.testimonial-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; font-weight: 700; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.testimonial-author-name { font-weight: 700; font-size: 0.93rem; color: var(--text-highlight); }
+.testimonial-author-role { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+/* New review pop-in */
+@keyframes review-pop-in {
+  0%   { opacity: 0; transform: translateY(24px) scale(0.96); }
+  60%  { transform: translateY(-4px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.testimonial-card--new {
+  animation: review-pop-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  border-color: rgba(109, 40, 217, 0.35);
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.08), var(--shadow-md);
+}
+
+/* ——— Review Form ——— */
+.review-form-wrapper {
+  padding: 2.5rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.review-form-header { margin-bottom: 2rem; }
+.review-form-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--text-highlight); margin-bottom: 0.35rem;
+}
+.review-form-sub { color: var(--text-muted); font-size: 0.93rem; }
+
+.review-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+.review-form-fields .full-width { grid-column: span 2; }
+
+/* ——— Star Picker ——— */
+.star-picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 0.25rem;
+}
+
+.star-pick-btn {
+  background: none; border: none;
+  font-size: 1.6rem; color: #d1d5db;
+  cursor: pointer; padding: 0; line-height: 1;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+.star-pick-btn:hover, .star-pick-btn.active {
+  color: #f59e0b;
+  transform: scale(1.2);
+}
+.star-pick-label { font-size: 0.82rem; color: var(--text-muted); margin-left: 0.5rem; }
+
+@media (max-width: 768px) {
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .review-form-fields { grid-template-columns: 1fr; }
+  .review-form-fields .full-width { grid-column: span 1; }
+}
 
 /* FAQ */
 .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
@@ -1384,15 +1489,117 @@ footer {
   transform: translateY(-3px) scale(1.06);
 }
 
-/* ——— Process node pulse on scroll-in ——— */
-.process-step.animate-in .process-node {
-  animation: node-pulse 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+/* ——— Process Timeline Animation ——— */
+
+/* Line draws downward on scroll */
+@keyframes line-draw {
+  from { transform: translateX(-50%) scaleY(0); transform-origin: top; }
+  to   { transform: translateX(-50%) scaleY(1); transform-origin: top; }
 }
 
-@keyframes node-pulse {
-  0%   { transform: translateX(-50%) scale(0.5); opacity: 0; }
-  60%  { transform: translateX(-50%) scale(1.15); opacity: 1; }
-  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+.process-timeline::before {
+  transform-origin: top;
+  transform: translateX(-50%) scaleY(0);
+  transition: transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.process-timeline.line-visible::before {
+  transform: translateX(-50%) scaleY(1);
+}
+
+/* Each step hidden by default */
+.process-step {
+  opacity: 0;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Odd steps slide from left */
+.process-step:nth-child(odd) {
+  transform: translateX(-40px);
+}
+
+/* Even steps slide from right */
+.process-step:nth-child(even) {
+  transform: translateX(40px);
+}
+
+.process-step.step-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Node pops in after step appears */
+.process-node {
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.process-step.step-visible .process-node {
+  transform: translateX(-50%) scale(1);
+  transition-delay: 0.3s;
+}
+
+/* Node glow ring pulse after pop */
+@keyframes node-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(109,40,217,0.5); }
+  70%  { box-shadow: 0 0 0 12px rgba(109,40,217,0); }
+  100% { box-shadow: 0 0 0 0 rgba(109,40,217,0); }
+}
+
+.process-step.step-visible .process-node {
+  animation: node-ring 1.2s ease-out 0.6s;
+}
+
+.process-step:nth-child(even).step-visible .process-node {
+  animation: node-ring-cyan 1.2s ease-out 0.6s;
+}
+
+@keyframes node-ring-cyan {
+  0%   { box-shadow: 0 0 0 0 rgba(8,145,178,0.5); }
+  70%  { box-shadow: 0 0 0 12px rgba(8,145,178,0); }
+  100% { box-shadow: 0 0 0 0 rgba(8,145,178,0); }
+}
+
+/* Content card slides in with slight delay */
+.process-content {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.process-step.step-visible .process-content {
+  transition-delay: 0.15s;
+}
+
+/* Badge pops in */
+.process-badge {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.process-step.step-visible .process-badge {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.35s;
+}
+
+/* Stagger each step */
+.process-step:nth-child(1) { transition-delay: 0.05s; }
+.process-step:nth-child(2) { transition-delay: 0.15s; }
+.process-step:nth-child(3) { transition-delay: 0.25s; }
+.process-step:nth-child(4) { transition-delay: 0.35s; }
+.process-step:nth-child(5) { transition-delay: 0.45s; }
+.process-step:nth-child(6) { transition-delay: 0.55s; }
+.process-step:nth-child(7) { transition-delay: 0.65s; }
+
+/* Mobile: all slide from left */
+@media (max-width: 768px) {
+  .process-step:nth-child(even) {
+    transform: translateX(-40px);
+  }
+  .process-step.step-visible {
+    transform: translateX(0);
+  }
 }
 
 /* ——— FAQ item slide ——— */
@@ -1404,11 +1611,6 @@ footer {
   box-shadow: var(--shadow-md);
 }
 
-/* ——— Testimonial card fade on slide change ——— */
-.testimonial-slide {
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
 /* ——— Reduced motion override ——— */
 @media (prefers-reduced-motion: reduce) {
   .card-animate {
@@ -1416,10 +1618,82 @@ footer {
     transform: none;
     transition: box-shadow 0.3s ease, border-color 0.3s ease;
   }
+  .process-step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .process-node {
+    transform: translateX(-50%) scale(1);
+    transition: none;
+  }
+  .process-badge {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .process-timeline::before {
+    transform: translateX(-50%) scaleY(1);
+    transition: none;
+  }
   .service-card:hover .service-icon-wrapper,
   .why-card:hover .why-icon,
-  .about-value-card:hover .about-value-emoji,
-  .process-step.animate-in .process-node {
+  .about-value-card:hover .about-value-emoji {
     animation: none;
   }
+}
+
+/* ——— Hero Background ——— */
+.hero {
+  background: #07050f !important;
+}
+
+.hero .hero-tag {
+  background: rgba(167, 139, 250, 0.1) !important;
+  border-color: rgba(167, 139, 250, 0.3) !important;
+  color: #a78bfa !important;
+}
+
+.hero .hero-title {
+  color: #f0ecff !important;
+}
+
+.hero .hero-description {
+  color: rgba(200, 190, 230, 0.85) !important;
+}
+
+.hero .secondary-button {
+  background: rgba(255,255,255,0.06) !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+  color: #e2d9ff !important;
+}
+
+.hero .secondary-button:hover {
+  background: rgba(167, 139, 250, 0.12) !important;
+  border-color: #a78bfa !important;
+}
+
+.hero .hero-mockup {
+  background: linear-gradient(135deg, rgba(20,14,50,0.95) 0%, rgba(15,10,35,0.9) 100%) !important;
+  border-color: rgba(167, 139, 250, 0.2) !important;
+  box-shadow: 0 20px 60px -12px rgba(0,0,0,0.5), 0 0 40px rgba(109,40,217,0.15) !important;
+}
+
+.hero .mockup-code-block {
+  background: rgba(10, 6, 25, 0.8) !important;
+  border-color: rgba(167, 139, 250, 0.15) !important;
+  color: rgba(167, 139, 250, 0.7) !important;
+}
+
+.hero .mockup-line {
+  background: rgba(167,139,250,0.12) !important;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .hero-milestone { display: none !important; }
 }
