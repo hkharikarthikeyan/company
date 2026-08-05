@@ -65,7 +65,7 @@ export default function ContactPage() {
                 <Mail size={20} className="contact-detail-icon" />
                 <div>
                   <h4 className="contact-detail-text-title">Email Us</h4>
-                  <p className="contact-detail-text-desc">arinaitech@gmail.com</p>
+                  <p className="contact-detail-text-desc">arzinaitech@gmail.com</p>
                 </div>
               </div>
               <div className="contact-detail-item">
