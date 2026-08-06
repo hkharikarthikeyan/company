@@ -24,6 +24,7 @@ export default function Navbar() {
     <header className={isScrolled ? 'scrolled' : ''}>
       <div className="container nav-container">
         <Link to="/" className="logo">
+          <img src="/logo.png" alt="ARZIN AI" className="logo-img" />
           ARZIN AI<span className="logo-dot"></span>
         </Link>
 

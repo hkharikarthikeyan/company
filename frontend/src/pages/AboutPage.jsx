@@ -26,10 +26,10 @@ export default function AboutPage() {
       <PageBanner>
         <span className="section-tag page-banner-tag">Who We Are</span>
         <h1 className="page-banner-title">
-          Built on <span className="text-gradient">Trust & Innovation</span>
+          From <span className="text-gradient">Origin to Evolution.</span>
         </h1>
         <p className="page-banner-description">
-          We don't just deliver software — we build lasting partnerships that drive real, sustainable growth for every business we work with.
+          ARZIN AI, your A-Z technology partner, guiding every idea & we don't just build solutions, we take every idea on its full journey, from origin to evolution.
         </p>
       </PageBanner>
 
@@ -42,7 +42,7 @@ export default function AboutPage() {
               <span className="section-tag" style={{ marginBottom: '1rem' }}>Our Vision</span>
               <h2 className="about-vm-title">Where We're Headed</h2>
               <p className="about-vm-text">
-                To become the most trusted technology partner, helping businesses grow through scalable solutions and continuous support.
+                A-Z in technology. End-to-end in innovation. ARZIN AI-from origin to evolution.
               </p>
               <p className="about-vm-subtext">
                 We aim to build scalable, innovative, and affordable business solutions that empower organizations to grow — while supporting them throughout their entire digital transformation journey.
@@ -54,10 +54,10 @@ export default function AboutPage() {
               <span className="section-tag" style={{ marginBottom: '1rem' }}>Our Mission</span>
               <h2 className="about-vm-title">What Drives Us</h2>
               <p className="about-vm-text">
-                We don't just deliver software — we build lasting partnerships by understanding business challenges, creating scalable solutions, and providing continuous support for sustainable growth.
+                From origin to evolution, ARZIN AI powers projects, workflows, and R&D across every stage of innovation.
               </p>
               <p className="about-vm-subtext">
-                Our mission is to guide, build, and support businesses at every stage of their journey by delivering reliable technology solutions with trust, transparency, and long-term commitment. We take ownership of our clients' success as if it were our own.
+                At ARZIN AI, we don't just build solutions, we take every idea on its full journey, from origin to evolution. Our mission is to guide, build, and support businesses at every stage with trust, transparency, and long-term commitmentWe take ownership of our clients' success as if it were our own.
               </p>
             </div>
           </AnimatedGrid>
@@ -94,11 +94,11 @@ export default function AboutPage() {
             <div className="about-promise-banner">
               <span className="about-promise-label">Our Brand Promise</span>
               <h2 className="about-promise-headline">
-                From Idea to Growth,<br />
+                From Origin to Evolution,<br />
                 <span className="text-gradient">We Stay With You.</span>
               </h2>
               <p className="about-promise-sub">
-                From the first conversation to long-term support — we're your committed technology partner at every milestone.
+                ARZIN AI: Where every project begins at origin and evolves into innovation. Your A-Z technology partner at every milestone.
               </p>
               <Link to="/contact" className="cta-button-white">
                 Start Your Journey <ArrowRight size={18} />
