@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 const LOCAL_VIDEO_SRC = '/videos/banner-bg.mp4';
-const FALLBACK_VIDEO_SRC = 'https://videos.pexels.com/video-files/3129957/3129957-hd_1920_1080_30fps.mp4';
+const FALLBACK_VIDEO_SRC = 'https://assets.mixkit.co/videos/preview/mixkit-technology-digital-data-network-4814-large.mp4';
 
 export default function BannerVideo({ src = LOCAL_VIDEO_SRC }) {
   const videoRef = useRef(null);

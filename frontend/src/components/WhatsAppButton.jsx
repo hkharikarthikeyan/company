@@ -1,6 +1,7 @@
 import React from 'react';
 
 const WA_NUMBER = '919597481792';
+const WA_MESSAGE = 'Hi, I would like to know more about ARZIN AI services.';
 const WA_URL = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;
 
 export default function WhatsAppButton() {
