@@ -26,6 +26,7 @@ export default function HeroBg() {
     <div style={{
       position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0,
       background: 'linear-gradient(160deg, #0a0618 0%, #0d0a1e 45%, #060412 100%)',
+      maxWidth: '100%',
     }}>
 
       {/* Radial glow blobs */}

@@ -223,7 +223,7 @@ return (
               We build <span className="text-gradient">intelligent systems</span> for the digital age.
             </h1>
             <p className="hero-description">
-              ARZIN AI delivers premium web engineering, bespoke software, AI automation workflows, and research architectures — designed to scale from day one.
+              ARZIN AI delivers premium web engineering, bespoke software, AI automation workflows, and research architectures designed to scale from day one.
             </p>
             <div className="hero-actions">
               <Link to="/contact" className="cta-button">Start a Project <ArrowRight size={18} /></Link>
