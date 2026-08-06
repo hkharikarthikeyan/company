@@ -130,7 +130,7 @@ export default function HeroBg() {
 
       {/* Milestone labels */}
       {MILESTONES.map((m, i) => (
-        <div key={i} style={{
+        <div key={i} className="hero-milestone" style={{
           position: 'absolute', left: m.cx, top: m.cy,
           transform: 'translate(-50%, -50%)',
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
