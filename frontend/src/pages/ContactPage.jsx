@@ -80,7 +80,7 @@ export default function ContactPage() {
                     <a href="tel:+919092505788" className="footer-link">+91 90925 05788</a>
                   </p>
                   <p className="contact-detail-text-desc" style={{ marginTop: '0.35rem' }}>
-                    <a href="tel:+918838674685" className="footer-link">+91 88386 74685</a>
+                    <a href="tel:+918838674685" className="footer-link">+91 88386 74686</a>
                   </p>
                 </div>
               </div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                 <MapPin size={20} className="contact-detail-icon" />
                 <div>
                   <h4 className="contact-detail-text-title">Location</h4>
-                  <p className="contact-detail-text-desc">Tech Hub, Sector-V, Kolkata, India</p>
+                  <p className="contact-detail-text-desc">Chennai, Tamil Nadu, India</p>
                 </div>
               </div>
             </div>

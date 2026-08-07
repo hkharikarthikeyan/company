@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import PageBanner from '../components/PageBanner';
@@ -31,10 +31,14 @@ export default function AboutPage() {
         <p className="page-banner-description">
           ARZIN AI, your A-Z technology partner, guiding every idea & we don't just build solutions, we take every idea on its full journey, from origin to evolution.
         </p>
+        <div className="about-location">
+          <MapPin size={14} />
+          Chennai, Tamil Nadu, India
+        </div>
       </PageBanner>
 
       {/* ——— Vision & Mission ——— */}
-      <section className="section-tight" style={{ paddingTop: '5rem' }}>
+      <section className="section-tight" style={{ paddingTop: '4rem' }}>
         <div className="container">
           <AnimatedGrid className="about-vm-grid">
             <div className="glass-card about-vm-card">

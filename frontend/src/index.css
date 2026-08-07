@@ -1354,6 +1354,20 @@ footer {
 }
 
 /* ——— About Page ——— */
+.about-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--secondary);
+  background: rgba(8, 145, 178, 0.08);
+  border: 1px solid rgba(8, 145, 178, 0.2);
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+}
+
 .about-vm-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
