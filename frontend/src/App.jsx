@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import FeedbackSection from './components/FeedbackSection';
 import HeroBg from './components/HeroBg';
 import AnimatedSection, { AnimatedGrid } from './components/AnimatedSection';
 import { supabase } from './lib/supabase';
@@ -513,6 +514,7 @@ return (
         </div>
       </section>
 
+      <FeedbackSection />
       <Footer />
     </>
   );
