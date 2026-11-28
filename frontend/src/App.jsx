@@ -180,6 +180,12 @@ export default function HomePage() {
   const [faqOpen, setFaqOpen] = useState(null);
   const [reviews, setReviews] = useState(TESTIMONIALS);
   const timelineRef = useRef(null);
+  const testimonialsTrackRef = useRef(null);
+  const testimonialsGroupRef = useRef(null);
+  const testimonialsOffsetRef = useRef(0);
+  const testimonialsHoverRef = useRef(false);
+  const testimonialsDragRef = useRef(null);
+  const testimonialsDraggingRef = useRef(false);
 
   useEffect(() => {
     getPublicFeedback()
@@ -197,6 +203,95 @@ export default function HomePage() {
       })
       .catch((error) => console.error('Unable to load public reviews.', error));
   }, []);
+
+  useEffect(() => {
+    const track = testimonialsTrackRef.current;
+    const group = testimonialsGroupRef.current;
+    if (!track || !group) return undefined;
+
+    let frameId;
+    let previousTime;
+    let groupWidth = group.getBoundingClientRect().width;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const updateGroupWidth = () => {
+      groupWidth = group.getBoundingClientRect().width;
+      if (groupWidth > 0 && testimonialsOffsetRef.current <= -groupWidth) {
+        testimonialsOffsetRef.current %= groupWidth;
+      }
+      track.style.transform = `translate3d(${testimonialsOffsetRef.current}px, 0, 0)`;
+    };
+
+    const resizeObserver = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(updateGroupWidth);
+    if (resizeObserver) resizeObserver.observe(group);
+    window.addEventListener('resize', updateGroupWidth);
+
+    const animate = (time) => {
+      if (
+        previousTime !== undefined
+        && !testimonialsHoverRef.current
+        && !testimonialsDraggingRef.current
+        && !reducedMotion.matches
+        && groupWidth > 0
+      ) {
+        const elapsed = Math.min(time - previousTime, 50);
+        testimonialsOffsetRef.current -= (42 * elapsed) / 1000;
+        if (testimonialsOffsetRef.current <= -groupWidth) {
+          testimonialsOffsetRef.current += groupWidth;
+        }
+        track.style.transform = `translate3d(${testimonialsOffsetRef.current}px, 0, 0)`;
+      }
+
+      previousTime = time;
+      frameId = window.requestAnimationFrame(animate);
+    };
+
+    frameId = window.requestAnimationFrame(animate);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      if (resizeObserver) resizeObserver.disconnect();
+      window.removeEventListener('resize', updateGroupWidth);
+    };
+  }, [reviews.length]);
+
+  const normalizeTestimonialsOffset = (offset) => {
+    const groupWidth = testimonialsGroupRef.current?.getBoundingClientRect().width || 0;
+    if (!groupWidth) return offset;
+    const normalized = offset % groupWidth;
+    return normalized > 0 ? normalized - groupWidth : normalized;
+  };
+
+  const handleTestimonialsPointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    testimonialsDragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startOffset: testimonialsOffsetRef.current,
+    };
+    testimonialsDraggingRef.current = true;
+    event.currentTarget.classList.add('is-dragging');
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handleTestimonialsPointerMove = (event) => {
+    const drag = testimonialsDragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    testimonialsOffsetRef.current = normalizeTestimonialsOffset(
+      drag.startOffset + event.clientX - drag.startX,
+    );
+    if (testimonialsTrackRef.current) {
+      testimonialsTrackRef.current.style.transform = `translate3d(${testimonialsOffsetRef.current}px, 0, 0)`;
+    }
+  };
+
+  const handleTestimonialsPointerEnd = (event) => {
+    if (testimonialsDragRef.current?.pointerId !== event.pointerId) return;
+    testimonialsDragRef.current = null;
+    testimonialsDraggingRef.current = false;
+    event.currentTarget.classList.remove('is-dragging');
+  };
 
   useEffect(() => {
     const timeline = timelineRef.current;
@@ -454,27 +549,57 @@ return (
             <p className="section-subtitle">Real results from real clients — businesses, startups, and students who trusted ARZIN AI.</p>
           </AnimatedSection>
 
-          <div className="testimonials-grid">
-            {reviews.map((t, i) => (
-              <div key={i} className={`glass-card testimonial-card ${t.isNew ? 'testimonial-card--new' : ''}`}>
-                <div className="testimonial-card-top">
-                  <span className="testimonial-badge">{t.badge}</span>
-                  <div className="testimonial-stars">
-                    {Array.from({ length: 5 }, (_, s) => (
-                      <span key={s} className={`star ${s < t.rating ? 'filled' : ''}`}>★</span>
-                    ))}
-                  </div>
+          <div
+            className="testimonials-marquee"
+            role="region"
+            aria-label="Client feedback"
+            aria-roledescription="carousel"
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') testimonialsHoverRef.current = true;
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === 'mouse') testimonialsHoverRef.current = false;
+            }}
+            onPointerDown={handleTestimonialsPointerDown}
+            onPointerMove={handleTestimonialsPointerMove}
+            onPointerUp={handleTestimonialsPointerEnd}
+            onPointerCancel={handleTestimonialsPointerEnd}
+            onLostPointerCapture={handleTestimonialsPointerEnd}
+          >
+            <div className="testimonials-track" ref={testimonialsTrackRef}>
+              {Array.from({ length: 2 }, (_, groupIndex) => (
+                <div
+                  className="testimonials-track-group"
+                  key={groupIndex}
+                  ref={groupIndex === 0 ? testimonialsGroupRef : null}
+                  aria-hidden={groupIndex > 0}
+                >
+                  {Array.from({ length: 4 }, (_, repeatIndex) => (
+                    <div className="testimonials-repeat" key={repeatIndex} aria-hidden={repeatIndex > 0}>
+                      {reviews.map((review, reviewIndex) => (
+                        <article className="glass-card testimonial-card" key={`${reviewIndex}-${review.author}`}>
+                          <div className="testimonial-card-top">
+                            <div
+                              className="testimonial-stars"
+                              role="img"
+                              aria-label={`${review.rating} out of 5 stars`}
+                            >
+                              {Array.from({ length: 5 }, (_, starIndex) => (
+                                <span key={starIndex} aria-hidden="true" className={`star ${starIndex < review.rating ? 'filled' : ''}`}>★</span>
+                              ))}
+                            </div>
+                          </div>
+                          <p className="testimonial-card-quote">“{review.quote}”</p>
+                          <div className="testimonial-card-author">
+                            <div className="testimonial-author-name">{review.author || 'Anonymous User'}</div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  ))}
                 </div>
-                <p className="testimonial-card-quote">"{t.quote}"</p>
-                <div className="testimonial-card-author">
-                  <div className="testimonial-avatar">{t.author[0]}</div>
-                  <div>
-                    <div className="testimonial-author-name">{t.author}</div>
-                    <div className="testimonial-author-role">{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Leave a Review */}
