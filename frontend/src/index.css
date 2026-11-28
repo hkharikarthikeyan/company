@@ -727,6 +727,38 @@ header.scrolled {
 .project-link:hover { color: var(--primary); gap: 0.65rem; }
 
 /* ——— Testimonials Marquee ——— */
+.testimonials-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.testimonials-control-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  color: var(--primary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.testimonials-control-button:hover {
+  border-color: var(--border-active);
+  background: var(--primary-glow);
+}
+
+.testimonials-control-button:focus-visible,
+.testimonials-marquee:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 .testimonials-marquee {
   width: 100%;
   min-width: 0;

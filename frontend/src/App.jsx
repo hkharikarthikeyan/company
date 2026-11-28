@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Terminal, Globe, BookOpen, ShieldCheck,
-  ArrowRight, ChevronRight,
+  ArrowRight, ChevronLeft, ChevronRight,
   Zap, Award, Layers
 } from 'lucide-react';
 import Navbar from './components/Navbar';
@@ -188,6 +188,7 @@ export default function HomePage() {
   const testimonialsHoverRef = useRef(false);
   const testimonialsDragRef = useRef(null);
   const testimonialsDraggingRef = useRef(false);
+  const testimonialsManualPauseUntilRef = useRef(0);
 
   useEffect(() => {
     getPublicFeedback()
@@ -243,6 +244,7 @@ export default function HomePage() {
         previousTime !== undefined
         && !testimonialsHoverRef.current
         && !testimonialsDraggingRef.current
+        && time >= testimonialsManualPauseUntilRef.current
         && !reducedMotion.matches
         && groupWidth > 0
       ) {
@@ -271,6 +273,21 @@ export default function HomePage() {
     if (!groupWidth) return offset;
     const normalized = offset % groupWidth;
     return normalized > 0 ? normalized - groupWidth : normalized;
+  };
+
+  const scrollTestimonials = (direction) => {
+    const group = testimonialsGroupRef.current;
+    const track = testimonialsTrackRef.current;
+    if (!group || !track) return;
+
+    const card = group.querySelector('.testimonial-card');
+    const gap = Number.parseFloat(window.getComputedStyle(group).columnGap) || 20;
+    const step = (card?.getBoundingClientRect().width || 300) + gap;
+    testimonialsOffsetRef.current = normalizeTestimonialsOffset(
+      testimonialsOffsetRef.current + direction * step,
+    );
+    track.style.transform = `translate3d(${testimonialsOffsetRef.current}px, 0, 0)`;
+    testimonialsManualPauseUntilRef.current = performance.now() + 2500;
   };
 
   const handleTestimonialsPointerDown = (event) => {
@@ -568,11 +585,44 @@ return (
             <p className="section-subtitle">Real results from real clients — businesses, startups, and students who trusted ARZIN AI.</p>
           </AnimatedSection>
 
+          <div className="testimonials-controls" role="group" aria-label="Feedback scrolling controls">
+            <button
+              className="testimonials-control-button"
+              type="button"
+              aria-label="Scroll feedback left"
+              onClick={() => scrollTestimonials(-1)}
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              className="testimonials-control-button"
+              type="button"
+              aria-label="Scroll feedback right"
+              onClick={() => scrollTestimonials(1)}
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </div>
+
           <div
             className="testimonials-marquee"
             role="region"
             aria-label="Client feedback"
             aria-roledescription="carousel"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                scrollTestimonials(-1);
+              } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                scrollTestimonials(1);
+              }
+            }}
+            onFocus={() => { testimonialsHoverRef.current = true; }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) testimonialsHoverRef.current = false;
+            }}
             onPointerEnter={(event) => {
               if (event.pointerType === 'mouse') testimonialsHoverRef.current = true;
             }}
