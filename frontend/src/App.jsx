@@ -7,10 +7,9 @@ import {
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import FeedbackSection from './components/FeedbackSection';
 import HeroBg from './components/HeroBg';
 import AnimatedSection, { AnimatedGrid } from './components/AnimatedSection';
-import { supabase } from './lib/supabase';
+import { getPublicFeedback, submitFeedback } from './lib/feedbackApi';
 
 const SERVICES_PREVIEW = [
   {
@@ -116,21 +115,29 @@ function ReviewForm({ onReviewAdded }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!data.rating) return;
+    const name = data.name.trim();
+    const role = data.role.trim();
+    const review = data.review.trim();
+    if (!name || !review || !data.rating) return;
     setStatus('submitting');
-    const newReview = {
-      author: data.name,
-      role:   data.role || 'Client',
-      quote:  data.review,
-      rating: data.rating,
-      badge:  'Verified Client',
-    };
-    const { error } = await supabase.from('reviews').insert([newReview]);
-    if (error) {
+    try {
+      await submitFeedback({
+        name,
+        role: role || 'Client',
+        feedback: review,
+        rating: data.rating,
+      });
+    } catch {
       setStatus('error');
       return;
     }
-    onReviewAdded({ ...newReview, isNew: true });
+    onReviewAdded({
+      author: name,
+      role: role || 'Client',
+      quote: review,
+      rating: data.rating,
+      badge: 'Verified Client',
+    });
     setStatus('success');
     setData({ name: '', role: '', review: '', rating: 0 });
   };
@@ -140,17 +147,17 @@ function ReviewForm({ onReviewAdded }) {
       <div className="review-form-fields">
         <div className="form-group">
           <label className="form-label">Your Name *</label>
-          <input required className="form-input" placeholder="John Doe"
+          <input required maxLength={100} className="form-input" placeholder="John Doe"
             value={data.name} onChange={e => setData({ ...data, name: e.target.value })} />
         </div>
         <div className="form-group">
           <label className="form-label">Company / Role</label>
-          <input className="form-input" placeholder="e.g. Startup Founder, IT Student"
+          <input maxLength={120} className="form-input" placeholder="e.g. Startup Founder, IT Student"
             value={data.role} onChange={e => setData({ ...data, role: e.target.value })} />
         </div>
         <div className="form-group full-width">
           <label className="form-label">Your Review *</label>
-          <textarea required className="form-textarea" style={{ minHeight: '90px' }}
+          <textarea required maxLength={1000} className="form-textarea" style={{ minHeight: '90px' }}
             placeholder="Share your experience working with ARZIN AI..."
             value={data.review} onChange={e => setData({ ...data, review: e.target.value })} />
         </div>
@@ -163,7 +170,7 @@ function ReviewForm({ onReviewAdded }) {
         style={{ marginTop: '1.5rem' }}>
         {status === 'submitting' ? 'Submitting...' : <>Submit Review <ArrowRight size={16} /></>}
       </button>
-      {status === 'success' && <div className="form-status success" style={{ marginTop: '1rem' }}>Thank you! Your review is now live above. ✓</div>}
+      {status === 'success' && <div className="form-status success" style={{ marginTop: '1rem' }}>Thank you! Your feedback is now visible.</div>}
       {status === 'error'   && <div className="form-status error"   style={{ marginTop: '1rem' }}>Something went wrong. Please try again.</div>}
     </form>
   );
@@ -175,14 +182,20 @@ export default function HomePage() {
   const timelineRef = useRef(null);
 
   useEffect(() => {
-    supabase
-      .from('reviews')
-      .select('author, role, quote, rating, badge')
-      .order('created_at', { ascending: true })
-      .then(({ data }) => {
-        if (data && data.length > 0)
-          setReviews([...TESTIMONIALS, ...data]);
-      });
+    getPublicFeedback()
+      .then((data) => {
+        const publicReviews = data
+          .filter((item) => item.name)
+          .map((item) => ({
+            author: item.name,
+            role: item.role || 'Client',
+            quote: item.feedback,
+            rating: item.rating,
+            badge: 'Verified Client',
+          }));
+        setReviews([...TESTIMONIALS, ...publicReviews]);
+      })
+      .catch((error) => console.error('Unable to load public reviews.', error));
   }, []);
 
   useEffect(() => {
@@ -471,7 +484,7 @@ return (
                 <h3 className="review-form-title">Share Your Experience</h3>
                 <p className="review-form-sub">Worked with us? We'd love to hear your feedback.</p>
               </div>
-              <ReviewForm onReviewAdded={r => setReviews(prev => [...prev, r])} />
+              <ReviewForm onReviewAdded={review => setReviews(prev => [...prev, review])} />
             </div>
           </AnimatedSection>
         </div>
@@ -514,7 +527,6 @@ return (
         </div>
       </section>
 
-      <FeedbackSection />
       <Footer />
     </>
   );
