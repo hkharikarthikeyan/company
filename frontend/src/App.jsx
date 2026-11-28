@@ -179,7 +179,9 @@ function ReviewForm({ onReviewAdded }) {
 export default function HomePage() {
   const [faqOpen, setFaqOpen] = useState(null);
   const [reviews, setReviews] = useState(TESTIMONIALS);
+  const [selectedReview, setSelectedReview] = useState(null);
   const timelineRef = useRef(null);
+  const feedbackDialogRef = useRef(null);
   const testimonialsTrackRef = useRef(null);
   const testimonialsGroupRef = useRef(null);
   const testimonialsOffsetRef = useRef(0);
@@ -203,6 +205,14 @@ export default function HomePage() {
       })
       .catch((error) => console.error('Unable to load public reviews.', error));
   }, []);
+
+  useEffect(() => {
+    const dialog = feedbackDialogRef.current;
+    if (!dialog) return;
+
+    if (selectedReview && !dialog.open) dialog.showModal();
+    if (!selectedReview && dialog.open) dialog.close();
+  }, [selectedReview]);
 
   useEffect(() => {
     const track = testimonialsTrackRef.current;
@@ -269,17 +279,23 @@ export default function HomePage() {
       pointerId: event.pointerId,
       startX: event.clientX,
       startOffset: testimonialsOffsetRef.current,
+      didDrag: false,
     };
-    testimonialsDraggingRef.current = true;
-    event.currentTarget.classList.add('is-dragging');
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handleTestimonialsPointerMove = (event) => {
     const drag = testimonialsDragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - drag.startX;
+    if (!drag.didDrag && Math.abs(deltaX) < 6) return;
+    if (!drag.didDrag) {
+      drag.didDrag = true;
+      testimonialsDraggingRef.current = true;
+      event.currentTarget.classList.add('is-dragging');
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     testimonialsOffsetRef.current = normalizeTestimonialsOffset(
-      drag.startOffset + event.clientX - drag.startX,
+      drag.startOffset + deltaX,
     );
     if (testimonialsTrackRef.current) {
       testimonialsTrackRef.current.style.transform = `translate3d(${testimonialsOffsetRef.current}px, 0, 0)`;
@@ -287,10 +303,13 @@ export default function HomePage() {
   };
 
   const handleTestimonialsPointerEnd = (event) => {
-    if (testimonialsDragRef.current?.pointerId !== event.pointerId) return;
+    const drag = testimonialsDragRef.current;
+    if (drag?.pointerId !== event.pointerId) return;
     testimonialsDragRef.current = null;
-    testimonialsDraggingRef.current = false;
-    event.currentTarget.classList.remove('is-dragging');
+    if (drag.didDrag) {
+      testimonialsDraggingRef.current = false;
+      event.currentTarget.classList.remove('is-dragging');
+    }
   };
 
   useEffect(() => {
@@ -592,6 +611,14 @@ return (
                           <p className="testimonial-card-quote">“{review.quote}”</p>
                           <div className="testimonial-card-author">
                             <div className="testimonial-author-name">{review.author || 'Anonymous User'}</div>
+                            <button
+                              className="testimonial-view-button"
+                              type="button"
+                              onClick={() => setSelectedReview(review)}
+                              aria-label={`View full feedback from ${review.author || 'Anonymous User'}`}
+                            >
+                              View
+                            </button>
                           </div>
                         </article>
                       ))}
@@ -601,6 +628,38 @@ return (
               ))}
             </div>
           </div>
+
+          <dialog
+            className="feedback-view-dialog"
+            ref={feedbackDialogRef}
+            aria-labelledby="feedback-dialog-title"
+            onClose={() => setSelectedReview(null)}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setSelectedReview(null);
+            }}
+          >
+            {selectedReview && (
+              <>
+                <div className="feedback-dialog-header">
+                  <h3 className="feedback-dialog-title" id="feedback-dialog-title">Full feedback</h3>
+                  <button
+                    className="testimonial-view-button"
+                    type="button"
+                    onClick={() => setSelectedReview(null)}
+                  >
+                    Close
+                  </button>
+                </div>
+                <div className="testimonial-stars" role="img" aria-label={`${selectedReview.rating} out of 5 stars`}>
+                  {Array.from({ length: 5 }, (_, starIndex) => (
+                    <span key={starIndex} aria-hidden="true" className={`star ${starIndex < selectedReview.rating ? 'filled' : ''}`}>★</span>
+                  ))}
+                </div>
+                <p className="feedback-dialog-message">“{selectedReview.quote}”</p>
+                <p className="feedback-dialog-author">{selectedReview.author || 'Anonymous User'}</p>
+              </>
+            )}
+          </dialog>
 
           {/* Leave a Review */}
           <AnimatedSection animation="fade-up" style={{ marginTop: '4rem' }}>
